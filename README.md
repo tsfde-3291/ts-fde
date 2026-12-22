@@ -148,11 +148,13 @@ kubectl get svc -n demo -w
 ### Verify access
 
 ```bash
-curl "http://user-dashboard.<tailnet>.ts.net"
+curl "https://user-dashboard.<tailnet>.ts.net"
+I am the user dashboard
 ```
 
 ```bash
-curl "http://admin-panel.<tailnet>.ts.net"
+curl "https://admin-panel.<tailnet>.ts.net"
+curl: (6) Could not resolve host
 ```
 
 ## To-do
