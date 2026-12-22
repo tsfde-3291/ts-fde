@@ -3,11 +3,32 @@
     "tag:k8s-operator": [],
     "tag:k8s": ["tag:k8s-operator"],
   },
+  "groups": {
+    "group:developer": [
+      "tsfde-3291@github",
+    ],
+    "group:it-admin": [],
+  },
+  "autoApprovers": {
+    "services": {
+      "tag:k8s": ["tag:k8s"],
+    },
+  },
   "grants": [
     {
       "src": ["autogroup:member"],
       "dst": ["autogroup:self"],
       "ip": ["*"],
+    },
+    {
+      "src": ["group:developer"],
+      "dst": ["svc:user-dashboard"],
+      "ip": ["tcp:443"],
+    },
+    {
+      "src": ["group:it-admin"],
+      "dst": ["svc:user-dashboard", "svc:admin-panel"],
+      "ip": ["tcp:443"],
     },
   ],
 }

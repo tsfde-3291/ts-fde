@@ -1,0 +1,6 @@
+.env
+operator/oauth.yaml
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/.terraform.lock.hcl
