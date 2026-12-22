@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-dashboard
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      app: user-dashboard
+  template:
+    metadata:
+      labels:
+        app: user-dashboard
+    spec:
+      containers:
+        - name: web
+          image: hashicorp/http-echo:1.0.0
+          args:
+            - -listen=:8080
+            - -text=I am the user dashboard
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-dashboard
+  namespace: demo
+spec:
+  selector:
+    app: user-dashboard
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: user-dashboard
+  namespace: demo
+  annotations:
+    tailscale.com/proxy-group: ingress-proxies
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - user-dashboard
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: user-dashboard
+                port:
+                  number: 80
