@@ -11,6 +11,8 @@ This repo guides you through how to implement access to Kubernetes resources usi
 
 ## Architecture Diagram
 
+![Architecture diagram](/architecture.excalidraw.png)
+
 ## Components used:
 - Tailscale
 - [Tailscale Kubernetes Operator](https://tailscale.com/docs/kubernetes-operator)
