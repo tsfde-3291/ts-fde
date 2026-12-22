@@ -1,0 +1,6 @@
+installCRDs: true
+
+operatorConfig:
+  defaultTags:
+    - tag:k8s-operator
+  hostname: tailscale-operator
